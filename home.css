@@ -191,3 +191,16 @@ footer a { background: var(--paper); border-radius: 14px; text-decoration: none;
 @media (max-width: 799px) and (max-height: 740px) { #bite { top: 80px; } }
 .red, .green { white-space: nowrap; }
 @media (max-width: 359px) { .js h1, .js:lang(tr) h1 { font-size: 1.5rem; } .js .meter { padding-inline: .8em .6em; } .meter p { min-width: 0; } }
+
+/* who made it */
+footer { flex-wrap: wrap; }
+.by { flex: 0 0 100%; font-size: 1.1em; margin-bottom: 4px; }
+.by b { font-weight: 800; }
+.js footer .by { color: #fffdf6; }
+@media (max-width: 799px), (max-aspect-ratio: 9/10) {
+  .js footer { gap: 6px 8px; } .js footer .by { color: var(--ink); text-align: center; font-size: 1rem; margin: 0; }
+  .js #safe .mid { bottom: 92px; }
+}
+@media (max-width: 799px) and (max-height: 699px) { .js #safe .card { font-size: .9rem; gap: .25em; } .js #safe .mid { gap: 7px; } .js #safe .soon { font-size: .95em; } }
+.js.xray footer .by { color: #d7ebff; }
+@media (max-width: 359px) { .js footer { gap: 4px 5px; } footer a { padding: 0 9px; font-size: .9rem; } .js footer .by { font-size: .9rem; } .js #safe h2, .js:lang(tr) #safe h2 { font-size: 1.4rem; } .js #safe .card { font-size: .85rem; } .js #safe .soon { font-size: .85em; } }
