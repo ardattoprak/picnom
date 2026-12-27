@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Picnom</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Picnom, istemediğin fotoğrafları yiyen küçük ve aç bir yaratığın yaşadığı iPhone uygulaması. Aşağı kaydır, bu sayfayı da yesin.">
+<meta name="theme-color" content="#ffd98a">
+<meta property="og:title" content="Picnom istemediğin fotoğrafları yer">
+<meta property="og:description" content="iPhone için fotoğraf temizleyici. İçinde küçük ve çok aç biri var.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://ardattoprak.github.io/picnom/tr/">
+<meta property="og:image" content="https://ardattoprak.github.io/picnom/img/share-tr.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://ardattoprak.github.io/picnom/">
+<link rel="alternate" hreflang="tr" href="https://ardattoprak.github.io/picnom/tr/">
+<link rel="icon" type="image/png" href="../img/icon.png">
+<link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="stylesheet" href="../home.css">
+<script type="module" src="../js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#try">Uygulamaya geç</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header>
+  <a class="home" href="#hello" data-letters>Picnom</a>
+  <nav aria-label="Bu sayfada">
+    <a href="#ten">Tarzlar</a>
+    <a href="#try">Dene</a>
+    <a href="#dress">Gardrop</a>
+    <a href="#made">Nasıl yapıldı</a>
+  </nav>
+  <div class="tools">
+    <a class="lang" href="../" lang="en" hreflang="en" aria-label="English">EN</a>
+    <button id="xray" type="button" aria-pressed="false">Röntgen</button>
+    <button id="sound" type="button" aria-pressed="false">Ses</button>
+  </div>
+</header>
+
+<main>
+<section id="hello" data-scene="hello">
+  <div class="pin">
+    <noscript><img src="../img/fluffy.png" alt="Picnom: kırmızı bereli, turuncu, tüylü ve yuvarlak bir yaratık" width="512" height="512"></noscript>
+    <div class="text low">
+      <h1 data-letters data-eat=".05" data-len=".14">İstemediğin fotoğrafları yiyor.</h1>
+      <p class="card" data-eat=".03" data-len=".12">Picnom, fotoğraflarını temizleyen bir iPhone uygulaması. Temizliği küçük ve çok aç biri yapıyor.</p>
+    </div>
+    <div class="meter card" data-eat=".02" data-len=".1">
+      <p><b id="eaten">0 MB</b> yendi <span id="way"></span></p>
+      <button id="feed" class="red" type="button">Bir fotoğraf ver</button>
+    </div>
+    <p class="oops card">O, logoydu.</p>
+  </div>
+</section>
+
+<section id="ten" data-scene="ten">
+  <div class="pin">
+    <div class="text low">
+      <h2 data-letters data-eat=".085" data-len=".012">Fotoğraf yemenin on yolu.</h2>
+      <p class="card" data-eat=".08" data-len=".012">Tarzını seç, her şey değişsin: bedeni, evi ve sofra adabı.</p>
+    </div>
+    <p id="bite" class="card" aria-hidden="true"></p>
+    <ol id="rail" aria-label="On tarz"></ol>
+  </div>
+</section>
+
+<section id="try" data-scene="try">
+  <div class="pin">
+    <div class="text mid">
+      <h2 data-letters>Sol siler. Sağ saklar.</h2>
+      <p class="card">Hemen burada dene. Fotoğrafları kaydır, düğmelere bas ya da ok tuşlarını kullan. Geri almak hep mümkün.</p>
+    </div>
+    <div id="phone" role="group" aria-label="iPhone’da Picnom, dene">
+      <canvas aria-hidden="true"></canvas>
+      <div class="bar" aria-hidden="true"><i></i></div>
+      <p class="kept"><span class="sr">Saklanan: </span><b id="kept">0</b></p>
+      <div class="keys">
+        <button id="no" class="red" type="button">Sil</button>
+        <button id="undo" type="button" aria-label="Geri al"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L4 10l5 5M4.5 10H14a5.5 5.5 0 0 1 0 11h-2"/></svg></button>
+        <button id="yes" class="green" type="button">Sakla</button>
+      </div>
+      <div class="sheet ask"><b id="sum"></b><button id="really" class="red" type="button"></button></div>
+      <div class="sheet result"><b id="light"></b><button id="more" class="red" type="button">Devam</button></div>
+      <p class="sr" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section id="grow" data-scene="grow">
+  <div class="pin">
+    <div class="text low">
+      <h2 data-letters>Yedikçe büyüyor.</h2>
+      <p class="card">İlk gün yumurtadan çıkıyor. Sonra karar verdiğin her fotoğraf onu biraz daha büyütüyor.</p>
+    </div>
+    <div class="level card" aria-hidden="true"><span id="age">Yumurta</span><b>Seviye <span id="level">1</span></b><div class="bar"><i id="bar"></i></div></div>
+    <p class="sr">Yumurta olarak başlar; bebek, çocuk, genç ve yetişkin olur. 30. seviyeden sonra ışıldar.</p>
+  </div>
+</section>
+
+<section id="cast" data-scene="cast">
+  <div class="pin">
+    <div class="text top">
+      <h2 data-letters>Tam on yedi karakter.</h2>
+    </div>
+    <div class="plate card" aria-hidden="true"><b id="name"></b><span id="goal"></span><i id="count"></i></div>
+    <p class="sr">Arı, Mantar, Uğur Böceği, Kurbağa, Korsan, Dalgıç, Şövalye, Astronot, Hayalet, Büyücü, Vampir, Mumya, Hızlı Lokma, Kaptan Nom, Teneke Göbek, Gece Atıştırması ve Kar Günü. Her birinin bir hedefi var: 50 fotoğraf yedirmek ya da yedi gün üst üste gelmek gibi.</p>
+  </div>
+</section>
+
+<section id="dress" data-scene="dress">
+  <div class="pin">
+    <div class="text top side">
+      <h2 data-letters>Giydir, süsle.</h2>
+    </div>
+    <div id="closet" class="card">
+      <div role="tablist" aria-label="Wardrobe"></div>
+      <div id="pieces" class="grid" role="tabpanel"></div>
+      <div class="foot"><p id="wearing" aria-live="polite"></p><button id="surprise" class="red" type="button">Şaşırt beni</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="made" data-scene="made">
+  <div class="pin">
+    <div class="text low">
+      <h2 data-letters>Burada hiç resim yok.</h2>
+      <p class="card">Resim dosyası, web yazı tipi, hazır kütüphane yok. Her tüyü, ilmeği ve büyük harfi sen bakarken kod çiziyor, tıpkı uygulamadaki gibi. Büyüteci gezdir, içine bak.</p>
+      <button id="next" class="red" type="button">Sıradaki gelsin</button>
+    </div>
+    <ul class="facts">
+      <li class="card"><b>10</b> malzeme, tüyden folyoya</li>
+      <li class="card"><b>103</b> açılacak şapka, ev ve huy</li>
+      <li class="card"><b>11.787</b> satır Swift</li>
+      <li class="card"><b>152</b> test, hepsi geçiyor</li>
+    </ul>
+  </div>
+</section>
+
+<section id="safe" data-scene="safe">
+  <div class="pin">
+    <div class="text mid">
+      <h2 data-letters>Fotoğrafların güvende.</h2>
+      <ul class="card">
+        <li>Her şey iPhone’unda olup bitiyor.</li>
+        <li>Sen onaylamadan hiçbir şey silinmez. Sonra iOS bir kez daha sorar.</li>
+        <li>Silinenler 30 güne kadar Son Silinenler’de kalır.</li>
+        <li>Temizlik ücretsiz, reklamlı. Tek ödemeyle reklamlar kapanır.</li>
+      </ul>
+      <p class="soon">Yakında App Store’da. Şu an test ediliyor.</p>
+    </div>
+    <footer>
+      <a href="privacy/">Gizlilik</a>
+      <a href="support/">Destek</a>
+      <a href="#hello">Yumurtaya dön</a>
+    </footer>
+  </div>
+</section>
+</main>
+</body>
+</html>

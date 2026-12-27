@@ -2,40 +2,160 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Picnom: Photo Cleaner</title>
-<meta name="description" content="A hungry little creature that eats the photos you don't need. Your photos are safe: it all happens on your iPhone.">
+<title>Picnom</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Picnom is an iPhone app with a hungry little creature that eats the photos you don't need. Scroll, and it eats this page too.">
+<meta name="theme-color" content="#ffd98a">
+<meta property="og:title" content="Picnom eats the photos you don't need">
+<meta property="og:description" content="A photo cleaner for iPhone with someone small and very hungry inside.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ardattoprak.github.io/picnom/">
+<meta property="og:image" content="https://ardattoprak.github.io/picnom/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://ardattoprak.github.io/picnom/">
+<link rel="alternate" hreflang="tr" href="https://ardattoprak.github.io/picnom/tr/">
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
+<script type="module" src="js/main.js"></script>
 </head>
 <body>
+<a class="skip" href="#try">Skip to the app</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+
 <header>
-  <a class="home" href="./"><img src="img/icon.png" alt="" width="36" height="36">Picnom</a>
-  <nav aria-label="Pages">
-    <a href="privacy/">Privacy</a>
-    <a href="support/">Support</a>
+  <a class="home" href="#hello" data-letters>Picnom</a>
+  <nav aria-label="On this page">
+    <a href="#ten">Styles</a>
+    <a href="#try">Try it</a>
+    <a href="#dress">Wardrobe</a>
+    <a href="#made">How it's made</a>
   </nav>
+  <div class="tools">
+    <a class="lang" href="tr/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a>
+    <button id="xray" type="button" aria-pressed="false">X-ray</button>
+    <button id="sound" type="button" aria-pressed="false">Sound</button>
+  </div>
 </header>
+
 <main>
-<img class="hero" src="img/fluffy.png" alt="Picnom, a round orange furry creature with a red beret" width="512" height="512">
-<h1>Picnom eats the photos you don't need.</h1>
-<p class="lead">Swipe a photo left to delete it, or right to keep it. Nothing is deleted before you say yes.</p>
-<p>Your photos are safe: it all happens on your iPhone, and nobody else gets to see them. Picnom is being tested now and is coming to the App Store.</p>
-<ul class="friends">
-  <li><img src="img/jelly.png" alt="Jelly Picnom" width="192" height="192" loading="lazy"></li>
-  <li><img src="img/mochi.png" alt="Mochi Picnom" width="192" height="192" loading="lazy"></li>
-  <li><img src="img/pixel.png" alt="Pixel Picnom" width="192" height="192" loading="lazy"></li>
-  <li><img src="img/origami.png" alt="Origami Picnom" width="192" height="192" loading="lazy"></li>
-  <li><img src="img/knit.png" alt="Knit Picnom" width="192" height="192" loading="lazy"></li>
-  <li><img src="img/doodle.png" alt="Doodle Picnom" width="192" height="192" loading="lazy"></li>
-  <li><img src="img/clay.png" alt="Clay Picnom" width="192" height="192" loading="lazy"></li>
-  <li><img src="img/flower.png" alt="Flower Picnom" width="192" height="192" loading="lazy"></li>
-  <li><img src="img/balloon.png" alt="Balloon Picnom" width="192" height="192" loading="lazy"></li>
-</ul>
+<section id="hello" data-scene="hello">
+  <div class="pin">
+    <noscript><img src="img/fluffy.png" alt="Picnom, a round orange furry creature with a red beret" width="512" height="512"></noscript>
+    <div class="text low">
+      <h1 data-letters data-eat=".05" data-len=".14">It eats the photos you don't need.</h1>
+      <p class="card" data-eat=".03" data-len=".12">Picnom is an iPhone app for cleaning up your photos. The cleaning is done by someone small and very hungry.</p>
+    </div>
+    <div class="meter card" data-eat=".02" data-len=".1">
+      <p><b id="eaten">0 MB</b> eaten <span id="way"></span></p>
+      <button id="feed" class="red" type="button">Feed it a photo</button>
+    </div>
+    <p class="oops card">That was the logo.</p>
+  </div>
+</section>
+
+<section id="ten" data-scene="ten">
+  <div class="pin">
+    <div class="text low">
+      <h2 data-letters data-eat=".085" data-len=".012">Ten ways to eat a photo.</h2>
+      <p class="card" data-eat=".08" data-len=".012">Pick a style and everything changes with it: the body, the home and the table manners.</p>
+    </div>
+    <p id="bite" class="card" aria-hidden="true"></p>
+    <ol id="rail" aria-label="The ten styles"></ol>
+  </div>
+</section>
+
+<section id="try" data-scene="try">
+  <div class="pin">
+    <div class="text mid">
+      <h2 data-letters>Left deletes. Right keeps.</h2>
+      <p class="card">Try it right here. Swipe the photos, press the buttons or use the arrow keys. Undo is always there.</p>
+    </div>
+    <div id="phone" role="group" aria-label="Picnom on an iPhone, try it">
+      <canvas aria-hidden="true"></canvas>
+      <div class="bar" aria-hidden="true"><i></i></div>
+      <p class="kept"><span class="sr">Kept: </span><b id="kept">0</b></p>
+      <div class="keys">
+        <button id="no" class="red" type="button">Delete</button>
+        <button id="undo" type="button" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L4 10l5 5M4.5 10H14a5.5 5.5 0 0 1 0 11h-2"/></svg></button>
+        <button id="yes" class="green" type="button">Keep</button>
+      </div>
+      <div class="sheet ask"><b id="sum"></b><button id="really" class="red" type="button"></button></div>
+      <div class="sheet result"><b id="light"></b><button id="more" class="red" type="button">More</button></div>
+      <p class="sr" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section id="grow" data-scene="grow">
+  <div class="pin">
+    <div class="text low">
+      <h2 data-letters>It grows with every meal.</h2>
+      <p class="card">It hatches on your first day. From then on, every photo you decide about makes it a little bigger.</p>
+    </div>
+    <div class="level card" aria-hidden="true"><span id="age">Egg</span><b>Level <span id="level">1</span></b><div class="bar"><i id="bar"></i></div></div>
+    <p class="sr">It starts as an egg and becomes a baby, a kid, a teen and a grown-up. From level 30 on it glows.</p>
+  </div>
+</section>
+
+<section id="cast" data-scene="cast">
+  <div class="pin">
+    <div class="text top">
+      <h2 data-letters>Seventeen to collect.</h2>
+    </div>
+    <div class="plate card" aria-hidden="true"><b id="name"></b><span id="goal"></span><i id="count"></i></div>
+    <p class="sr">Bee, Mushroom, Ladybug, Frog, Pirate, Diver, Knight, Astronaut, Ghost, Wizard, Vampire, Mummy, Quick Bite, Captain Nom, Tin Tummy, Midnight Snack and Snow day. Each has a goal, such as eating 50 photos or coming back seven days in a row.</p>
+  </div>
+</section>
+
+<section id="dress" data-scene="dress">
+  <div class="pin">
+    <div class="text top side">
+      <h2 data-letters>Dress it up.</h2>
+    </div>
+    <div id="closet" class="card">
+      <div role="tablist" aria-label="Wardrobe"></div>
+      <div id="pieces" class="grid" role="tabpanel"></div>
+      <div class="foot"><p id="wearing" aria-live="polite"></p><button id="surprise" class="red" type="button">Surprise me</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="made" data-scene="made">
+  <div class="pin">
+    <div class="text low">
+      <h2 data-letters>Nothing here is a picture.</h2>
+      <p class="card">No image files, no web fonts, no libraries. Every hair, stitch and big letter is drawn by code while you watch, the same way the app does it. Move the lens and look inside.</p>
+      <button id="next" class="red" type="button">Next one, please</button>
+    </div>
+    <ul class="facts">
+      <li class="card"><b>10</b> materials, from fur to foil</li>
+      <li class="card"><b>103</b> hats, homes and habits to unlock</li>
+      <li class="card"><b>11,787</b> lines of Swift</li>
+      <li class="card"><b>152</b> tests that pass</li>
+    </ul>
+  </div>
+</section>
+
+<section id="safe" data-scene="safe">
+  <div class="pin">
+    <div class="text mid">
+      <h2 data-letters>Your photos are safe.</h2>
+      <ul class="card">
+        <li>It all happens on your iPhone.</li>
+        <li>Nothing is deleted until you say yes. Then iOS asks once more.</li>
+        <li>Deleted photos stay in Recently Deleted for up to 30 days.</li>
+        <li>Cleaning is free, with ads. One payment turns them off.</li>
+      </ul>
+      <p class="soon">Coming to the App Store. It is being tested right now.</p>
+    </div>
+    <footer>
+      <a href="privacy/">Privacy</a>
+      <a href="support/">Support</a>
+      <a href="#hello">Back to the egg</a>
+    </footer>
+  </div>
+</section>
 </main>
-<footer>
-  <p>Your photos are safe. It all happens on your iPhone.</p>
-</footer>
 </body>
 </html>
